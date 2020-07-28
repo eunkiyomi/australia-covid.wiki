@@ -3,9 +3,9 @@ Query to http://[api-url]/data
 It uses GraphQL https://graphql.org/learn/
 
 ```
-type Data {
-  sources: [Source]
-  cases: [Case]
+type Query {
+  source: [Source]
+  case: [Case]
 }
 
 type Source {
@@ -16,12 +16,12 @@ type Source {
 }
 
 type Coordinate {
-  longitude: Float
   latitude: Float
+  longitude: Float
 }
 
 type DateRange {
-  start: Datetime
+  start: Datetime // RFC3309 representation
   end: Datetime
 }
 
@@ -34,7 +34,7 @@ type Case {
 
 POST DATA:
 ```
-{
+query {
   source {
     location // coordinate 
     dates // date range
@@ -44,5 +44,27 @@ POST DATA:
     postcode // ex) 2121
     date // only date
   }
+}
+```
+
+RESPONSE:
+```
+"data": {
+  "source": [
+    {
+    "location": {
+      "latitude": -33.9220935
+      "longitude": 151.0271059
+    },
+    "dates": [
+      {
+        "start": "2020-07-16T18:30:00+10:00", 
+        "end": "2020--7-16T19:30:00+10:00"  
+      }
+    ],
+    "immediate": true
+    "id": "fAH346a13"
+    }
+  ]
 }
 ```
